@@ -159,7 +159,7 @@ Da die Siemens-Fallblattuhr **24 V DC** für die Minutenimpulse benötigt, der W
 2. **H-Brücke anschließen:** `+12V` und `GND` parallel an `VM` und `GND` der H-Brücke klemmen. **Wichtig beim L298N:** Vor dem Einschalten unbedingt den **5V-Regler-Jumper** auf der Platine abziehen, da der Onboard-Spannungsregler bei 24 V zerstört wird.
 3. **Wemos D1 Mini anschließen:** `OUT+` des Step-Down-Wandlers mit dem **`5V`-Pin** und `OUT-` mit **`G` (GND)** des Wemos D1 Mini verbinden.
 4. **Sicherheitshinweise:**
-   * Niemals `24 V` direkt an einen GPIO- oder `5V`/`3V3`-Pin des ESP8266 anlegen.
+   * Niemals `12V` direkt an einen GPIO- oder `5V`/`3V3`-Pin des ESP8266 anlegen.
    * Falls später einmal ein USB-Kabel zum Flashen an den Wemos D1 Mini angeschlossen wird, vorher die `5V`-Leitung vom Step-Down-Wandler trennen (künftige Firmware-Updates laufen ohnehin bequem kabellos per Browser-`.bin`-Upload oder per `ArduinoOTA`).
 
 
