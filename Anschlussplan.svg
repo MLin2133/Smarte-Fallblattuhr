@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 670" width="1120" height="670" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <!-- Äußerer Rahmen -->
+  <rect x="6" y="6" width="1108" height="658" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+
+  <!-- Kopfbereich -->
+  <text x="560" y="38" font-size="20" font-weight="bold" fill="#0f172a" text-anchor="middle">Smarte Fallblattuhr Pro (Siemens 24V / ESP8266) – Gesamtverkabelung</text>
+  <line x1="36" y1="54" x2="1084" y2="54" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- ==================== VERBINDUNGSLEITUNGEN (HINTERGRUND) ==================== -->
+  <!-- OLED (Links oben) -> Wemos -->
+  <line x1="262" y1="164" x2="402" y2="164" stroke="#ef4444" stroke-width="2.6"/> <!-- 3V3 -->
+  <line x1="262" y1="188" x2="402" y2="188" stroke="#1e293b" stroke-width="2.6"/> <!-- GND -->
+  <line x1="262" y1="212" x2="402" y2="212" stroke="#2563eb" stroke-width="2.6"/> <!-- SCL -> D1 -->
+  <line x1="262" y1="236" x2="402" y2="236" stroke="#0d9488" stroke-width="2.6"/> <!-- SDA -> D2 -->
+
+  <!-- WS2812B LED (Links Mitte) -> Wemos -->
+  <line x1="262" y1="302" x2="402" y2="302" stroke="#ea580c" stroke-width="2.6"/> <!-- DIN -> D4 -->
+  <polyline points="262,324 334,324 334,428" fill="none" stroke="#ef4444" stroke-width="2.6"/> <!-- 5V Knoten -->
+  <circle cx="334" cy="428" r="4" fill="#ef4444"/>
+  <polyline points="262,344 294,344 294,188" fill="none" stroke="#1e293b" stroke-width="2.6"/> <!-- GND Knoten -->
+  <circle cx="294" cy="188" r="4" fill="#1e293b"/>
+
+  <!-- Step-Down Wandler (Links unten) -> Wemos 5V & GND -->
+  <line x1="262" y1="428" x2="402" y2="428" stroke="#ef4444" stroke-width="2.8"/> <!-- OUT+ -> 5V -->
+  <polyline points="262,448 310,448 310,188" fill="none" stroke="#1e293b" stroke-width="2.6"/> <!-- OUT- -> GND -->
+  <circle cx="310" cy="188" r="4" fill="#1e293b"/>
+
+  <!-- 24V Netzteil (Unten links) -> Step-Down IN+ / IN- -->
+  <polyline points="70,554 22,554 22,428 46,428" fill="none" stroke="#ef4444" stroke-width="2.8"/> <!-- 24V+ -> IN+ -->
+  <polyline points="70,584 34,584 34,448 46,448" fill="none" stroke="#1e293b" stroke-width="2.8"/> <!-- GND -> IN- -->
+
+  <!-- 24V Netzteil (Unten links) -> H-Brücke VM / GND -->
+  <line x1="298" y1="582" x2="414" y2="582" stroke="#ef4444" stroke-width="3"/> <!-- +24V -> VM -->
+  <line x1="298" y1="610" x2="414" y2="610" stroke="#1e293b" stroke-width="3"/> <!-- GND -> GND -->
+  <!-- Gemeinsame Masse (GND Brücke nach oben) -->
+  <polyline points="368,610 368,468 294,468 294,344" fill="none" stroke="#1e293b" stroke-width="2.4"/>
+  <circle cx="368" cy="610" r="4" fill="#1e293b"/>
+
+  <!-- Wemos (Unten) -> H-Brücke IN1 (D5) & IN2 (D0) -->
+  <polyline points="478,454 478,498 540,498 540,522" fill="none" stroke="#16a34a" stroke-width="2.8"/> <!-- D5 -> IN1 -->
+  <polyline points="572,454 572,498 580,498 580,522" fill="none" stroke="#ea580c" stroke-width="2.8"/> <!-- D0 -> IN2 -->
+
+  <!-- H-Brücke -> Siemens 24V Fallblattuhr (Unten rechts) -->
+  <line x1="688" y1="572" x2="792" y2="572" stroke="#2563eb" stroke-width="3"/> <!-- OUT1 -->
+  <line x1="688" y1="604" x2="792" y2="604" stroke="#9333ea" stroke-width="3"/> <!-- OUT2 -->
+
+  <!-- Wemos -> KY-040 Drehgeber & Piezo-Buzzer (Rechts oben) -->
+  <line x1="648" y1="164" x2="792" y2="164" stroke="#ef4444" stroke-width="2.6"/> <!-- 3V3 -->
+  <line x1="648" y1="188" x2="792" y2="188" stroke="#1e293b" stroke-width="2.6"/> <!-- GND -->
+  <line x1="648" y1="212" x2="792" y2="212" stroke="#16a34a" stroke-width="2.6"/> <!-- D6 -> CLK -->
+  <line x1="648" y1="236" x2="792" y2="236" stroke="#2563eb" stroke-width="2.6"/> <!-- D7 -> DT -->
+  <line x1="648" y1="260" x2="792" y2="260" stroke="#9333ea" stroke-width="2.6"/> <!-- D3 -> SW -->
+  <line x1="648" y1="286" x2="792" y2="286" stroke="#d97706" stroke-width="2.6"/> <!-- D8 -> Buzzer + -->
+
+  <!-- ==================== BAUTEIL-BOXEN ==================== -->
+  <!-- 1. OLED SH1106 (Links oben) -->
+  <rect x="46" y="96" width="216" height="158" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="154" y="122" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">1,3" OLED (SH1106)</text>
+  <text x="154" y="139" font-size="11.5" fill="#64748b" text-anchor="middle">I2C Display (128×64, U8G2_R0)</text>
+  <text x="250" y="168" font-size="11.5" font-weight="bold" fill="#ef4444" text-anchor="end">VCC (3,3V)</text>
+  <text x="250" y="192" font-size="11.5" font-weight="bold" fill="#1e293b" text-anchor="end">GND</text>
+  <text x="250" y="216" font-size="11.5" font-weight="bold" fill="#2563eb" text-anchor="end">SCL</text>
+  <text x="250" y="240" font-size="11.5" font-weight="bold" fill="#0d9488" text-anchor="end">SDA</text>
+
+  <!-- 2. WS2812B Status-LED (Links Mitte) -->
+  <rect x="46" y="274" width="216" height="86" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="154" y="296" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">WS2812B LED (1 Pixel)</text>
+  <text x="154" y="313" font-size="11" fill="#64748b" text-anchor="middle">Status-Anzeige + 330 Ω</text>
+  <text x="250" y="306" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="end">DIN</text>
+  <text x="250" y="328" font-size="11" font-weight="bold" fill="#ef4444" text-anchor="end">5V</text>
+  <text x="250" y="348" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="end">GND</text>
+
+  <!-- 3. Step-Down-Wandler (Links unten) -->
+  <rect x="46" y="378" width="216" height="88" rx="14" fill="#fefce8" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="154" y="401" font-size="13.5" font-weight="bold" fill="#0f172a" text-anchor="middle">DC-DC Step-Down</text>
+  <text x="154" y="417" font-size="11" fill="#64748b" text-anchor="middle">LM2596 / MP1584 (24V → 5,0V)</text>
+  <text x="58" y="432" font-size="11" font-weight="bold" fill="#ef4444">IN+</text>
+  <text x="58" y="452" font-size="11" font-weight="bold" fill="#1e293b">IN-</text>
+  <text x="250" y="432" font-size="11" font-weight="bold" fill="#ef4444" text-anchor="end">OUT+ (5,0V)</text>
+  <text x="250" y="452" font-size="11" font-weight="bold" fill="#1e293b" text-anchor="end">OUT- (GND)</text>
+  <!-- 4. Wemos D1 Mini / ESP8266 (Mitte) -->
+  <rect x="402" y="92" width="246" height="362" rx="16" fill="#f1f5f9" stroke="#1e293b" stroke-width="2.5"/>
+  <!-- USB-Buchse oben -->
+  <rect x="485" y="80" width="80" height="20" rx="5" fill="#cbd5e1" stroke="#1e293b" stroke-width="2"/>
+  <text x="525" y="94" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">MICRO-USB</text>
+
+  <text x="525" y="124" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">Wemos D1 Mini</text>
+  <text x="525" y="141" font-size="11.5" fill="#64748b" text-anchor="middle">ESP8266 (4 MB Flash / LittleFS)</text>
+
+  <!-- Linke Pins am Wemos -->
+  <text x="416" y="168" font-size="11.5" font-weight="bold" fill="#ef4444">3V3</text>
+  <text x="416" y="192" font-size="11.5" font-weight="bold" fill="#1e293b">G (GND)</text>
+  <text x="416" y="216" font-size="11.5" font-weight="bold" fill="#2563eb">D1 (GPIO 5)</text>
+  <text x="416" y="240" font-size="11.5" font-weight="bold" fill="#0d9488">D2 (GPIO 4)</text>
+  <text x="416" y="306" font-size="11.5" font-weight="bold" fill="#ea580c">D4 (GPIO 2)</text>
+  <text x="416" y="432" font-size="11.5" font-weight="bold" fill="#ef4444">5V (VIN)</text>
+
+  <!-- Rechte Pins am Wemos -->
+  <text x="634" y="168" font-size="11.5" font-weight="bold" fill="#ef4444" text-anchor="end">3V3</text>
+  <text x="634" y="192" font-size="11.5" font-weight="bold" fill="#1e293b" text-anchor="end">G (GND)</text>
+  <text x="634" y="216" font-size="11.5" font-weight="bold" fill="#16a34a" text-anchor="end">D6 (GPIO 12)</text>
+  <text x="634" y="240" font-size="11.5" font-weight="bold" fill="#2563eb" text-anchor="end">D7 (GPIO 13)</text>
+  <text x="634" y="264" font-size="11.5" font-weight="bold" fill="#9333ea" text-anchor="end">D3 (GPIO 0)</text>
+  <text x="634" y="290" font-size="11.5" font-weight="bold" fill="#d97706" text-anchor="end">D8 (GPIO 15)</text>
+
+  <!-- Untere Pins am Wemos (zur H-Brücke) -->
+  <text x="478" y="444" font-size="11.5" font-weight="bold" fill="#16a34a" text-anchor="middle">D5 (GPIO 14)</text>
+  <text x="572" y="444" font-size="11.5" font-weight="bold" fill="#ea580c" text-anchor="middle">D0 (GPIO 16)</text>
+
+  <!-- 5. KY-040 Drehgeber & Piezo-Buzzer (Rechts oben) -->
+  <rect x="792" y="96" width="282" height="206" rx="14" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="933" y="122" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">KY-040 Encoder &amp; Buzzer</text>
+  <text x="933" y="139" font-size="11.5" fill="#64748b" text-anchor="middle">Drehgeber + passiver Piezo-Buzzer</text>
+  <text x="806" y="168" font-size="11.5" font-weight="bold" fill="#ef4444">+ (3,3V Encoder)</text>
+  <text x="806" y="192" font-size="11.5" font-weight="bold" fill="#1e293b">GND (Encoder &amp; Buzzer -)</text>
+  <text x="806" y="216" font-size="11.5" font-weight="bold" fill="#16a34a">CLK (Drehimpuls A)</text>
+  <text x="806" y="240" font-size="11.5" font-weight="bold" fill="#2563eb">DT (Drehimpuls B)</text>
+  <text x="806" y="264" font-size="11.5" font-weight="bold" fill="#9333ea">SW (Taster)</text>
+  <text x="806" y="290" font-size="11.5" font-weight="bold" fill="#d97706">Buzzer + (passiv, ohne Pull-Up)</text>
+
+  <!-- 6. Sicherheitshinweis-Kasten (Rechts Mitte) -->
+  <rect x="792" y="318" width="282" height="148" rx="14" fill="#fefce8" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="933" y="342" font-size="13.5" font-weight="bold" fill="#92400e" text-anchor="middle">⚠ Wichtige Inbetriebnahme</text>
+  <text x="806" y="366" font-size="11" fill="#1e293b">1. Step-Down vorab auf exakt 5,0 V einstellen!</text>
+  <text x="806" y="386" font-size="11" fill="#1e293b">2. Bei L298N: 5V-Regler-Jumper abziehen!</text>
+  <text x="806" y="406" font-size="11" fill="#1e293b">3. Alle GND-Leitungen gemeinsam verbinden.</text>
+  <text x="806" y="426" font-size="11" fill="#1e293b">4. Flash Size: 4MB (FS:2MB OTA:~1019KB).</text>
+  <text x="806" y="446" font-size="11" fill="#1e293b">5. Niemals 24 V an ESP8266-Pins anlegen!</text>
+
+  <!-- ==================== UNTERER LEISTUNGSBEREICH (24V) ==================== -->
+  <rect x="46" y="490" width="1028" height="154" rx="18" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="560" y="512" font-size="12.5" font-weight="bold" fill="#475569" text-anchor="middle">24V DC Leistungsbereich (Uhrenspule &amp; Polwende-H-Brücke)</text>
+
+  <!-- 7. 24V DC Netzteil (Unten links) -->
+  <rect x="70" y="528" width="228" height="100" rx="14" fill="#fefce8" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="184" y="553" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">24V DC Netzteil</text>
+  <text x="184" y="570" font-size="11" fill="#64748b" text-anchor="middle">min. 500 mA – 1 A (z. B. Mean Well)</text>
+  <text x="286" y="586" font-size="11.5" font-weight="bold" fill="#ef4444" text-anchor="end">+24V DC</text>
+  <text x="286" y="614" font-size="11.5" font-weight="bold" fill="#1e293b" text-anchor="end">GND (0V)</text>
+
+  <!-- 8. 24V H-Brücke DRV8871 / L298N (Unten Mitte) -->
+  <rect x="414" y="522" width="274" height="106" rx="14" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="551" y="546" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">24V H-Brücke (DRV8871 / L298N)</text>
+  <text x="540" y="564" font-size="11" font-weight="bold" fill="#16a34a" text-anchor="middle">IN1</text>
+  <text x="580" y="564" font-size="11" font-weight="bold" fill="#ea580c" text-anchor="middle">IN2</text>
+  <text x="426" y="586" font-size="11.5" font-weight="bold" fill="#ef4444">VM (+24V)</text>
+  <text x="426" y="614" font-size="11.5" font-weight="bold" fill="#1e293b">GND</text>
+  <text x="676" y="576" font-size="11.5" font-weight="bold" fill="#2563eb" text-anchor="end">OUT1</text>
+  <text x="676" y="608" font-size="11.5" font-weight="bold" fill="#9333ea" text-anchor="end">OUT2</text>
+
+  <!-- 9. Siemens 24V Fallblattuhr (Unten rechts) -->
+  <rect x="792" y="528" width="260" height="100" rx="14" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="922" y="553" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">Siemens 24V Fallblattuhr</text>
+  <text x="922" y="570" font-size="11" fill="#64748b" text-anchor="middle">1/1-Minuten-Nebenuhrwerk (±24V)</text>
+  <text x="806" y="576" font-size="11.5" font-weight="bold" fill="#2563eb">Spule A</text>
+  <text x="806" y="608" font-size="11.5" font-weight="bold" fill="#9333ea">Spule B</text>
+</svg>
