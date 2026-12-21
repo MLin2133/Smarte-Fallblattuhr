@@ -1,12 +1,12 @@
 # 🕰️ Smarte Fallblattuhr Pro (Siemens 12V / ESP8266)
 
-Eine autarke, smarte Steuerung für klassische **24-V-Fallblatt-Nebenuhren** (z. B. Siemens Frankreich, Bodet, Pragotron, T&N) auf Basis eines **ESP8266** (Wemos D1 Mini / NodeMCU). Die Steuerung erzeugt vollautomatisch polwechselnde 24-V-Minutenimpulse über eine H-Brücke, synchronisiert sich per **NTP** (inkl. automatischer Sommer-/Winterzeit), spult nach Stromausfällen selbstständig vor, lässt sich lokal über ein **1,3" SH1106 OLED-Display** samt **Drehencoder (KY-040)** bedienen und bietet ein umfangreiches **Web-Dashboard** inkl. Nachtruhe, Impuls-Protokoll, ntfy-Push und OTA-Updates.
+Eine autarke, smarte Steuerung für klassische **12V-Fallblatt-Nebenuhren** (z. B. Siemens Frankreich, Bodet, Pragotron, T&N) auf Basis eines **ESP8266** (Wemos D1 Mini / NodeMCU). Die Steuerung erzeugt vollautomatisch polwechselnde 12V-Minutenimpulse über eine H-Brücke, synchronisiert sich per **NTP** (inkl. automatischer Sommer-/Winterzeit), spult nach Stromausfällen selbstständig vor, lässt sich lokal über ein **1,3" SH1106 OLED-Display** samt **Drehencoder (KY-040)** bedienen und bietet ein umfangreiches **Web-Dashboard** inkl. Nachtruhe, Impuls-Protokoll, ntfy-Push und OTA-Updates.
 
 ---
 
 ## ✨ Features
 
-* **Polwechselnde 12V-Minutenimpulse & Schnellvorlauf:** Steuert klassische 1/1-Minuten-Nebenuhren über eine 24-V-H-Brücke (DRV8871 / L298N) mit einstellbarer Impulslänge (300–1500 ms, Standard: **700 ms**) und schonendem Schnellvorlauf nach Stromausfällen oder Zeitumstellungen.
+* **Polwechselnde 12V-Minutenimpulse & Schnellvorlauf:** Steuert klassische 1/1-Minuten-Nebenuhren über eine 12V-H-Brücke (DRV8871 / L298N) mit einstellbarer Impulslänge (300–1500 ms, Standard: **700 ms**) und schonendem Schnellvorlauf nach Stromausfällen oder Zeitumstellungen.
 * **Ausfallsichere Zustandsspeicherung (LittleFS):** Speichert den aktuellen mechanischen Stand der Fallblätter sowie die letzte Spulen-Polarität nach jedem Minutenschritt dauerhaft in `/state.json` und alle Einstellungen in `/config.json` im Flash-Speicher.
 * **Intelligente Winterzeit-Logik:** Erkennt bei der Rückstellung von Sommer- auf Winterzeit (Uhr geht 1 Stunde vor), dass die Mechanik nicht rückwärts laufen kann, und pausiert schonend für 60 Minuten, statt 23 Stunden (1380 Impulse) durchzuklackern.
 * **7 OLED-Ansichten & Drehgeber-Steuerung:** Direktes Blättern und Ändern von Blatt-Stand, Kalibrierung, Polarität, Impulslänge, Nachtruhe sowie Ton & LED am Gerät über den KY-040 Drehencoder (inkl. automatischem Display-Schoner nach 60 Sekunden und langem Druck >= 900 ms für sofortigen `+1 Min` Handimpuls).
