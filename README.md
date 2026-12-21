@@ -48,7 +48,7 @@ Eine autarke, smarte Steuerung für klassische **12V-Fallblatt-Nebenuhren** (z. 
 
 ### Schaltplan & Gesamtverkabelung
 
-![Gesamtverkabelung](Anschlussplan_Fallblattuhr.svg)
+![Gesamtverkabelung](Anschlussplan.svg)
 
 ### Arduino-Bibliotheken
 Bitte installiere folgende Bibliotheken über den Arduino Bibliotheksverwalter:
