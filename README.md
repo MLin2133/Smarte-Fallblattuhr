@@ -67,7 +67,6 @@ Bitte installiere folgende Bibliotheken über den Arduino Bibliotheksverwalter:
 2. **H-Brücke anschließen:** Verbinde `12V+` und `GND` mit den Leistungseingängen (`VM` / `GND`) der H-Brücke. Falls ein **L298N** verwendet wird, **unbedingt den 5V-Regler-Jumper abziehen**, da der Onboard-Regler bei 24 V zerstört wird.
 3. **Uhrenspule anklemmen:** Verbinde `OUT1` und `OUT2` der H-Brücke direkt mit den zwei Anschlussklemmen der Siemens-Fallblattuhr (Polung ist egal, da sie per Software invertiert werden kann).
 
-
 ## 🚀 Ersteinrichtung
 
 Du musst den Quellcode **nicht** bearbeiten oder neu kompilieren. Alle Einstellungen (WLAN, API-Keys, Passwörter, Grenzwerte und `ntfy`-Push-Kanäle) werden nach dem Flashen bequem im Browser eingerichtet.
@@ -84,14 +83,6 @@ Falls du die Firmware lieber manuell einspielen möchtest, kannst du die aktuell
 ### Ersteinrichtung nach dem Flashen
 1. Verbinde dich nach dem Neustart mit dem offenen WLAN-Hotspot **`Fallblattuhr-Setup`** und hinterlege im Portal (`http://192.168.4.1`) dein 2,4-GHz-Heimnetz.
 2. Öffne anschließend **`http://fallblattuhr.local`** im Browser und durchlaufe den **Ersteinrichtungs-Assistenten**.
-
-### 2. Dateien vorbereiten & flashen (Wichtig: 4 MB Flash!)
-1. Öffne `Smart_Fallblattuhr_Pro.ino` in der Arduino IDE und stelle sicher, dass **`bootscreen.h`** im selben Sketch-Ordner liegt.
-2. Wähle unter **Werkzeuge** zwingend die richtige Speicheraufteilung aus (ohne LittleFS-Partition werden Einstellungen und Blattstand nicht gespeichert):
-   * **Board:** `LOLIN(WEMOS) D1 R2 & mini` (oder `NodeMCU 1.0 (ESP-12E Module)`)
-   * **Flash Size:** **`4MB (FS:2MB OTA:~1019KB)`**
-   * **Erase Flash:** Bei Erstinstallation oder Projektwechsel einmalig auf **`All Flash Contents`** stellen.
-3. Kompiliere den Sketch und lade ihn per USB auf deinen ESP8266 (dabei vorher die externe `5V`-Leitung vom Step-Down-Wandler trennen).
 
 ### 3. WLAN & Basis-Setup durchführen
 1. Nach dem ersten Start spannt der ESP8266 für 3 Minuten ein eigenes offenes WLAN auf: **`Fallblattuhr-Setup`** (ohne Passwort).
