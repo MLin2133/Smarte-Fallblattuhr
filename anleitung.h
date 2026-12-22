@@ -1,4 +1,7 @@
-/*
+#pragma once
+#include <Arduino.h>
+
+const char anleitung_text[] PROGMEM = R"rawliteral(
 Smarte Fallblattuhr Pro (Siemens 12V) – Projektbeschreibung & Bedienungsanleitung
 
 1. Funktionsbeschreibung
@@ -77,4 +80,4 @@ B. Anschluss der 12V-Leistungsseite & Uhrenspule (Sicherheitshinweis!)
 - 12V-Netzteil: Versorgt parallel den Eingang (IN+ / IN-) des Step-Down-Wandlers sowie den Leistungseingang (VM / GND) der H-Brücke. Niemals 24 V direkt an einen Pin des Wemos D1 Mini anlegen!
 - L298N-Hinweis: Wird statt eines DRV8871 ein klassisches L298N-Modul verwendet, muss der 5V-Enable-Jumper auf der Platine zwingend abgezogen werden, da der integrierte 78M05-Spannungsregler nur bis ca. 12–15 V zugelassen ist und bei 24 V zerstört wird.
 - Siemens-Fallblattuhr: Die beiden Ausgänge OUT1 und OUT2 der H-Brücke werden direkt mit den zwei Anschlussklemmen des Uhrenwerks verbunden.
-*/
+)rawliteral";
