@@ -60,7 +60,7 @@ Bitte installiere folgende Bibliotheken über den Arduino Bibliotheksverwalter:
 *(Alle übrigen Bibliotheken inklusive `ESP8266WebServer`, `ESP8266mDNS`, `LittleFS` und `ArduinoOTA` sind bereits im ESP8266-Boardpaket enthalten.)*
 ---
 
-## 🚀 Installation & Ersteinrichtung
+## 🚀 Installation
 
 ### 1. Hardware & Stromversorgung vorbereiten (Wichtig!)
 1. **Step-Down-Wandler vorab auf 5,0 V einregeln:** Verbinde das `12V DC`-Netzteil mit `IN+` und `IN-` des LM2596/MP1584EN (**Wemos D1 Mini noch nicht anschließen!**). Miss mit einem Multimeter an `OUT+` und `OUT-` und drehe das Potentiometer auf exakt **5,0 V DC**.
@@ -68,7 +68,7 @@ Bitte installiere folgende Bibliotheken über den Arduino Bibliotheksverwalter:
 3. **Uhrenspule anklemmen:** Verbinde `OUT1` und `OUT2` der H-Brücke direkt mit den zwei Anschlussklemmen der Siemens-Fallblattuhr (Polung ist egal, da sie per Software invertiert werden kann).
 
 
-## 🚀 Installation & Ersteinrichtung
+## 🚀 Ersteinrichtung
 
 Du musst den Quellcode **nicht** bearbeiten oder neu kompilieren. Alle Einstellungen (WLAN, API-Keys, Passwörter, Grenzwerte und `ntfy`-Push-Kanäle) werden nach dem Flashen bequem im Browser eingerichtet.
 
