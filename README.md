@@ -67,6 +67,24 @@ Bitte installiere folgende Bibliotheken über den Arduino Bibliotheksverwalter:
 2. **H-Brücke anschließen:** Verbinde `12V+` und `GND` mit den Leistungseingängen (`VM` / `GND`) der H-Brücke. Falls ein **L298N** verwendet wird, **unbedingt den 5V-Regler-Jumper abziehen**, da der Onboard-Regler bei 24 V zerstört wird.
 3. **Uhrenspule anklemmen:** Verbinde `OUT1` und `OUT2` der H-Brücke direkt mit den zwei Anschlussklemmen der Siemens-Fallblattuhr (Polung ist egal, da sie per Software invertiert werden kann).
 
+
+## 🚀 Installation & Ersteinrichtung
+
+Du musst den Quellcode **nicht** bearbeiten oder neu kompilieren. Alle Einstellungen (WLAN, API-Keys, Passwörter, Grenzwerte und `ntfy`-Push-Kanäle) werden nach dem Flashen bequem im Browser eingerichtet.
+
+### Option 1: 1-Klick-Installation im Browser (Empfohlen)
+1. Öffne den **[Circuit Boards & Grain Web-Flasher](https://mlin2133.github.io/Smart-Pro-Flasher/)** mit **Google Chrome**, **Microsoft Edge** oder **Brave**.
+2. Verbinde deinen **Wemos D1 Mini (ESP8266)** per Daten-USB-Kabel mit dem Computer *(bei der **Smarten Spardose Pro** vorher `RX`/`TX` kurz abziehen)*.
+3. Wähle dieses Projekt aus dem Dropdown-Menü, klicke auf **„Firmware jetzt per USB flashen“** und wähle den USB-COM-Port (`CH340` / `CP2102`) aus.
+
+### Option 2: Fertige `.bin`-Datei herunterladen (für manuelles Flashen oder Browser-Update)
+Falls du die Firmware lieber manuell einspielen möchtest, kannst du die aktuellste `.bin`-Datei direkt aus dem zentralen Firmware-Ordner herunterladen:
+* 📥 **Direkt-Download:** (https://github.com/MLin2133/Smart-Pro-Flasher/raw/main/firmware/fallblattuhr.bin)
+
+### Ersteinrichtung nach dem Flashen
+1. Verbinde dich nach dem Neustart mit dem offenen WLAN-Hotspot **`Fallblattuhr-Setup`** und hinterlege im Portal (`http://192.168.4.1`) dein 2,4-GHz-Heimnetz.
+2. Öffne anschließend **`http://fallblattuhr.local`** im Browser und durchlaufe den **Ersteinrichtungs-Assistenten**.
+
 ### 2. Dateien vorbereiten & flashen (Wichtig: 4 MB Flash!)
 1. Öffne `Smart_Fallblattuhr_Pro.ino` in der Arduino IDE und stelle sicher, dass **`bootscreen.h`** im selben Sketch-Ordner liegt.
 2. Wähle unter **Werkzeuge** zwingend die richtige Speicheraufteilung aus (ohne LittleFS-Partition werden Einstellungen und Blattstand nicht gespeichert):
