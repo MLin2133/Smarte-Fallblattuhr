@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: ⚡ Circuit Boards & Grain Web-Flasher
+    url: https://mlin2133.github.io/Smart-Pro-Flasher/
+    about: Fertige Firmware-Dateien ohne Code-Änderung direkt im Browser per USB flashen
+  - name: 🎥 YouTube-Kanal (@MartinMakesTech)
+    url: https://youtube.com/@MartinMakesTech
+    about: Bauvideos, Vorstellungen und Anleitungen zu allen Projekten ansehen
