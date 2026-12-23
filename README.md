@@ -1,6 +1,6 @@
 # 🕰️ Smarte Fallblattuhr Pro (Siemens 12V / ESP8266)
 
-Eine autarke, smarte Steuerung für klassische **12V-Fallblatt-Nebenuhren** (z. B. Siemens Frankreich, Bodet, Pragotron, T&N) auf Basis eines **ESP8266** (Wemos D1 Mini / NodeMCU). Die Steuerung erzeugt vollautomatisch polwechselnde 12V-Minutenimpulse über eine H-Brücke, synchronisiert sich per **NTP** (inkl. automatischer Sommer-/Winterzeit), spult nach Stromausfällen selbstständig vor, lässt sich lokal über ein **1,3" SH1106 OLED-Display** samt **Drehencoder (KY-040)** bedienen und bietet ein umfangreiches **Web-Dashboard** inkl. Nachtruhe, Impuls-Protokoll, ntfy-Push und OTA-Updates.
+Eine autarke, smarte Steuerung für klassische **12V-Fallblatt-Nebenuhren** (z. B. Siemens, Bodet, Pragotron, T&N) auf Basis eines **ESP8266** (Wemos D1 Mini / NodeMCU). Die Steuerung erzeugt vollautomatisch polwechselnde 12V-Minutenimpulse über eine H-Brücke, synchronisiert sich per **NTP** (inkl. automatischer Sommer-/Winterzeit), spult nach Stromausfällen selbstständig vor, lässt sich lokal über ein **OLED-Display (1,3" SH1106)** samt **Drehencoder (KY-040)** bedienen und bietet ein umfangreiches **Web-Dashboard** inkl. Nachtruhe, Impuls-Protokoll, ntfy-Push und OTA-Updates.
 
 ---
 
